@@ -1,0 +1,311 @@
+body {
+  font-family: "Inter", Arial, sans-serif;
+  color: #1f1f1f;
+}
+
+a {
+  color: #1f1f1f;
+}
+
+.texto-gris {
+  color: #6b6b6b;
+}
+
+.seccion-gris {
+  background: #f3f3f3;
+}
+
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #e7322d;
+  text-decoration: none;
+}
+
+.navbar {
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.navbar .nav-link {
+  color: #1f1f1f;
+  font-weight: 500;
+}
+
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #e7322d;
+}
+
+
+
+
+.btn-rojo {
+  background: #e7322d;
+  border-color: #e7322d;
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-rojo:hover {
+  background: #c4211c;
+  border-color: #c4211c;
+  color: white;
+}
+
+
+.btn-borde {
+  background: white;
+  border: 1px solid #1f1f1f;
+  color: #1f1f1f;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-borde:hover {
+  background: #1f1f1f;
+  color: white;
+}
+
+
+
+.tema {
+  display: inline-block;
+  padding: 6px 14px;
+  margin: 0 6px 8px 0;
+  border: 1px solid #e2e2e2;
+  border-radius: 50px;
+  background: white;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.tema:hover,
+.tema.activo {
+  background: #1f1f1f;
+  color: white;
+}
+
+
+
+
+.hero {
+  padding: 48px 0 32px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+
+.hero .contador {
+  font-weight: 700;
+  color: #e7322d;
+}
+
+.tarjeta-victoria img {
+  height: 180px;
+  object-fit: cover; 
+}
+
+.etiqueta-victoria {
+  background: #e7322d;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+.paso-numero {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #e7322d;
+  color: white;
+  font-weight: 700;
+  line-height: 44px; 
+}
+
+
+.tarjeta-peticion {
+  display: block;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  text-decoration: none;
+}
+
+.tarjeta-peticion:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-peticion img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.tarjeta-peticion h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.pestanas .nav-link {
+  color: #6b6b6b;
+  font-weight: 600;
+}
+
+.pestanas .nav-link.active {
+  color: #1f1f1f;
+  border-bottom: 3px solid #e7322d;
+}
+
+.progress {
+  height: 8px;
+}
+
+.progress-bar {
+  background: #e7322d;
+}
+
+
+
+.titulo-peticion {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.foto-peticion {
+  width: 100%;
+  aspect-ratio: 16 / 9; 
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f3f3f3;
+  font-weight: 700;
+  text-align: center;
+  line-height: 44px;
+}
+
+.caja-firma {
+  padding: 20px;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+}
+
+.caja-firma .numero {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.firmar-movil {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: white;
+  border-top: 1px solid #e2e2e2;
+}
+
+.con-boton-fijo {
+  padding-bottom: 80px;
+}
+
+
+
+.bloque-form {
+  padding: 24px 0;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.bloque-form h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.btn-opcion {
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid #e2e2e2 !important;
+}
+
+.btn-check:checked + .btn-opcion {
+  border: 2px solid #1f1f1f !important;
+  background: #f3f3f3;
+  color: #1f1f1f;
+}
+
+.zona-imagen {
+  padding: 32px 16px;
+  border: 2px dashed #e2e2e2;
+  border-radius: 12px;
+  text-align: center;
+}
+
+
+footer {
+  border-top: 1px solid #e2e2e2;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #6b6b6b;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #1f1f1f;
+}
+
+
+@media (min-width: 768px) {
+
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  .titulo-peticion {
+    font-size: 2.2rem;
+  }
+
+  .tarjeta-peticion .row img {
+    height: 200px;
+  }
+}
+
+
+@media (min-width: 992px) {
+
+  .hero {
+    padding: 80px 0 48px;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+
+  .caja-firma {
+    position: sticky;
+    top: 20px;
+  }
+
+  .con-boton-fijo {
+    padding-bottom: 0;
+  }
+}
