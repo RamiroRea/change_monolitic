@@ -2,64 +2,69 @@
 
 @section('content')
     <div class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
 
-        @if (session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
+                <h1 class="mb-4">Editar petición</h1>
 
-        <div class="card">
-            <div class="card-body">
-                <div class="row">
+                <form action="{{ route('peticiones.update', $petition->id) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
 
-                    <!-- Imagen -->
-                    <div class="col-12 col-lg-4 mb-4 mb-lg-0">
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text" id="titulo" name="titulo"
+                               class="form-control @error('titulo') is-invalid @enderror"
+                               value="{{ old('titulo', $petition->titulo) }}">
+                        @error('titulo') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="destinatario" class="form-label">¿A quién va dirigida?</label>
+                        <input type="text" id="destinatario" name="destinatario"
+                               class="form-control @error('destinatario') is-invalid @enderror"
+                               value="{{ old('destinatario', $petition->destinatario) }}">
+                        @error('destinatario') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="categoria_id" class="form-label">Categoría</label>
+                        <select id="categoria_id" name="categoria_id"
+                                class="form-select @error('categoria_id') is-invalid @enderror">
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}"
+                                    @selected(old('categoria_id', $petition->categoria_id) == $category->id)>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('categoria_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descripcion" class="form-label">Descripción</label>
+                        <textarea id="descripcion" name="descripcion" rows="6"
+                                  class="form-control @error('descripcion') is-invalid @enderror">{{ old('descripcion', $petition->descripcion) }}</textarea>
+                        @error('descripcion') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="image" class="form-label">Cambiar imagen (opcional)</label>
                         @if ($petition->image)
-                            <img class="img-fluid rounded"
-                                 src="{{ asset('peticiones/' . $petition->image) }}"
-                                 alt="{{ $petition->titulo }}">
+                            <div class="mb-2">
+                                <img src="{{ asset('peticiones/' . $petition->image) }}" class="img-thumbnail" style="max-width: 200px">
+                            </div>
                         @endif
+                        <input type="file" id="image" name="image"
+                               class="form-control @error('image') is-invalid @enderror">
+                        @error('image') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 
-                    <!-- Texto -->
-                    <div class="col-12 col-lg-8">
-                        <h2 class="card-title">{{ $petition->titulo }}</h2>
-                        <p class="text-muted">Para: {{ $petition->destinatario }}</p>
-                        <p class="card-text">{{ $petition->descripcion }}</p>
+                    <button type="submit" class="btn btn-danger">Guardar cambios</button>
+                    <a href="{{ route('peticiones.show', $petition->id) }}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+                </form>
 
-                        <p>
-                            <strong>{{ $petition->firmantes ?? 0 }} personas han firmado</strong>
-                            <span class="text-muted">de un objetivo de 300.000 firmas</span>
-                        </p>
-
-                        <!-- Firmar -->
-                        <form action="{{ route('peticiones.firmar', $petition->id) }}" method="POST" class="d-inline">
-                            @csrf
-                            <button type="submit" class="btn btn-success">Firma esta petición</button>
-                        </form>
-
-                        <!-- Editar y borrar: solo el creador -->
-                        @auth
-                            @if (Auth::id() == $petition->user_id)
-                                <a href="{{ route('peticiones.edit', $petition->id) }}" class="btn btn-outline-primary ms-2">Editar</a>
-
-                                <form action="{{ route('peticiones.delete', $petition->id) }}" method="POST" class="d-inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger ms-2"
-                                            onclick="return confirm('¿Seguro que quieres borrarla?')">Borrar</button>
-                                </form>
-                            @endif
-                        @endauth
-                    </div>
-
-                </div>
             </div>
         </div>
-
-        <a href="{{ route('peticiones.index') }}" class="btn btn-outline-secondary mt-3">← Volver</a>
-
     </div>
 @endsection
