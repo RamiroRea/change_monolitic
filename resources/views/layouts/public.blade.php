@@ -28,6 +28,10 @@
                 @auth
                     <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.mine') }}">Mis peticiones</a></li>
                 @endauth
+                @auth
+                    <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.mine') }}">Mis peticiones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.peticionesfirmadas') }}">Firmadas</a></li>
+                @endauth
                 <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.index') }}">Explorar</a></li>
             </ul>
 

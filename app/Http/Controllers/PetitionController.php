@@ -28,11 +28,11 @@ class PetitionController extends Controller
     }
 
     // Las peticiones que he firmado
+    // Las peticiones que he firmado
     public function peticionesFirmadas()
     {
         $petitions = Auth::user()->firmas()->paginate(5);
-        $heading = 'Peticiones firmadas';
-        return view('petitions.index', compact('petitions', 'heading'));
+        return view('petitions.firmadas', compact('petitions'));
     }
 
     // ===== VER UNA =====

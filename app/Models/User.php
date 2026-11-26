@@ -46,4 +46,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function firmas()
+    {
+        return $this->belongsToMany(Petition::class)->withTimestamps();
+    }
 }
