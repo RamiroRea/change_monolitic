@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('firmantes')->default(0);
             $table->enum('estado', ['aceptada', 'pendiente'])->default('pendiente');
             $table->foreignId('user_id')->constrained('users');
-            $table->foreignId('category_id')->constrained('categories');
+            $table->foreignId('categoria_id')->constrained('categories');
             $table->string('image', 255)->nullable(); // appears in the expected schema
             $table->timestamps();
         });

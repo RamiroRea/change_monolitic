@@ -3,167 +3,239 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\File;
 use App\Models\Petition;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class PetitionController extends Controller
 {
-    // ===== LISTAS =====
+    // =========================================================
+    //  SIN SESIÓN: index y show
+    // =========================================================
 
-    // Todas las peticiones
+    // Peticiones aceptadas, las más nuevas primero
     public function index()
     {
-        $petitions = Petition::latest()->paginate(5);
+        try {
+            $petitions = Petition::where('estado', 'aceptada')
+                ->orderBy('created_at', 'desc')
+                ->paginate(5);
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
         $heading = 'Descubrir peticiones';
         return view('petitions.index', compact('petitions', 'heading'));
     }
 
+    // Detalle de una petición
+    public function show($id)
+    {
+        try {
+            $petition = Petition::findOrFail($id);
+        } catch (\Exception $e) {
+            return redirect()->route('peticiones.index')->with('error', 'La petición no existe');
+        }
+
+        return view('petitions.show', compact('petition'));
+    }
+
+    // =========================================================
+    //  CON SESIÓN (protegidas con middleware('auth') en web.php)
+    // =========================================================
+
     // Las peticiones que he creado yo
     public function listMine()
     {
-        $petitions = Petition::where('user_id', Auth::id())->latest()->paginate(5);
+        try {
+            $petitions = Petition::where('user_id', Auth::id())
+                ->orderBy('created_at', 'desc')
+                ->paginate(5);
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
         $heading = 'Mis peticiones';
         return view('petitions.index', compact('petitions', 'heading'));
     }
 
     // Las peticiones que he firmado
-    // Las peticiones que he firmado
     public function peticionesFirmadas()
     {
-        $petitions = Auth::user()->firmas()->paginate(5);
+        try {
+            $petitions = Auth::user()->firmas()->paginate(5);
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
         return view('petitions.firmadas', compact('petitions'));
     }
 
-    // ===== VER UNA =====
-
-    public function show($id)
-    {
-        $petition = Petition::findOrFail($id);
-        return view('petitions.show', compact('petition'));
-    }
-
-    // ===== CREAR =====
+    // ----- CREAR -----
 
     // Muestra el formulario
     public function create()
     {
-        $categories = Category::all();
+        try {
+            $categories = Category::all();
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
         return view('petitions.create', compact('categories'));
     }
 
-    // Guarda la petición nueva
+    // Guarda la petición nueva y su imagen
     public function store(Request $request)
     {
+        // 1. Validar (fuera del try: si falla, Laravel vuelve al formulario con los errores)
         $request->validate([
             'titulo'       => 'required|max:255',
             'descripcion'  => 'required',
             'destinatario' => 'required|max:255',
             'categoria_id' => 'required|exists:categories,id',
-            'image'        => 'nullable|image|max:2048',
+            'file'         => 'required|image|max:5120', // obligatoria, imagen, 5 MB
         ]);
 
-        $petition = new Petition();
-        $petition->titulo       = $request->titulo;
-        $petition->descripcion  = $request->descripcion;
-        $petition->destinatario = $request->destinatario;
-        $petition->categoria_id = $request->categoria_id;
-        $petition->user_id      = Auth::id();
-        $petition->firmantes    = 0;
+        try {
+            // 2. Crear la petición
+            $petition = new Petition();
+            $petition->titulo       = $request->titulo;
+            $petition->descripcion  = $request->descripcion;
+            $petition->destinatario = $request->destinatario;
+            $petition->categoria_id = $request->categoria_id;
+            $petition->user_id      = Auth::id();
+            $petition->firmantes    = 0;
+            $petition->estado       = 'pendiente';
+            $petition->save();
 
-        // Si sube imagen, la guardamos en public/peticiones
-        if ($request->hasFile('image')) {
-            $nombre = time() . '_' . $request->file('image')->getClientOriginalName();
-            $request->file('image')->move(public_path('peticiones'), $nombre);
-            $petition->image = $nombre;
+            // 3. Guardar la imagen en la tabla files
+            $this->fileUpload($request, $petition->id);
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error creando la petición: ' . $e->getMessage())->withInput();
         }
 
-        $petition->save();
-
-        return redirect()->route('peticiones.show', $petition->id)
-            ->with('success', 'Petición creada correctamente');
+        return redirect()->route('peticiones.mine')->with('success', 'Petición creada. Está pendiente de aceptar.');
     }
 
-    // ===== EDITAR =====
+    // ----- EDITAR -----
 
     // Muestra el formulario con los datos
     public function edit($id)
     {
-        $petition = Petition::findOrFail($id);
+        try {
+            $petition = Petition::findOrFail($id);
 
-        if ($petition->user_id != Auth::id()) {
-            return redirect()->route('peticiones.index')->with('error', 'No puedes editar esta petición');
+            if ($petition->user_id != Auth::id()) {
+                return redirect()->route('peticiones.index')->with('error', 'No puedes editar esta petición');
+            }
+
+            $categories = Category::all();
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
         }
 
-        $categories = Category::all();
         return view('petitions.edit', compact('petition', 'categories'));
     }
 
     // Guarda los cambios
     public function update(Request $request, $id)
     {
-        $petition = Petition::findOrFail($id);
-
-        if ($petition->user_id != Auth::id()) {
-            return redirect()->route('peticiones.index')->with('error', 'No puedes editar esta petición');
-        }
-
         $request->validate([
             'titulo'       => 'required|max:255',
             'descripcion'  => 'required',
             'destinatario' => 'required|max:255',
             'categoria_id' => 'required|exists:categories,id',
-            'image'        => 'nullable|image|max:2048',
+            'file'         => 'nullable|image|max:5120', // al editar, la imagen es opcional
         ]);
 
-        $petition->titulo       = $request->titulo;
-        $petition->descripcion  = $request->descripcion;
-        $petition->destinatario = $request->destinatario;
-        $petition->categoria_id = $request->categoria_id;
+        try {
+            $petition = Petition::findOrFail($id);
 
-        if ($request->hasFile('image')) {
-            $nombre = time() . '_' . $request->file('image')->getClientOriginalName();
-            $request->file('image')->move(public_path('peticiones'), $nombre);
-            $petition->image = $nombre;
+            if ($petition->user_id != Auth::id()) {
+                return redirect()->route('peticiones.index')->with('error', 'No puedes editar esta petición');
+            }
+
+            $petition->titulo       = $request->titulo;
+            $petition->descripcion  = $request->descripcion;
+            $petition->destinatario = $request->destinatario;
+            $petition->categoria_id = $request->categoria_id;
+            $petition->save();
+
+            // Si sube una imagen nueva, sustituye a la anterior
+            if ($request->hasFile('file')) {
+                $petition->files()->delete();
+                $this->fileUpload($request, $petition->id);
+            }
+        } catch (\Exception $e) {
+            return back()->with('error', 'Error actualizando la petición: ' . $e->getMessage())->withInput();
         }
 
-        $petition->save();
-
-        return redirect()->route('peticiones.show', $petition->id)
-            ->with('success', 'Petición actualizada');
+        return redirect()->route('peticiones.show', $petition->id)->with('success', 'Petición actualizada');
     }
 
-    // ===== BORRAR =====
+    // ----- BORRAR -----
 
     public function delete($id)
     {
-        $petition = Petition::findOrFail($id);
+        try {
+            $petition = Petition::findOrFail($id);
 
-        if ($petition->user_id != Auth::id()) {
-            return redirect()->route('peticiones.index')->with('error', 'No puedes borrar esta petición');
+            if ($petition->user_id != Auth::id()) {
+                return redirect()->route('peticiones.index')->with('error', 'No puedes borrar esta petición');
+            }
+
+            $petition->firmas()->detach(); // quita sus firmas (petition_user)
+            $petition->delete();           // sus files se borran solos (cascade)
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
         }
-
-        $petition->firmas()->detach(); // quita sus firmas de petition_user
-        $petition->delete();
 
         return redirect()->route('peticiones.mine')->with('success', 'Petición borrada');
     }
 
-    // ===== FIRMAR =====
+    // ----- FIRMAR -----
 
     public function firmar($id)
     {
-        $petition = Petition::findOrFail($id);
+        try {
+            $petition = Petition::findOrFail($id);
 
-        // ¿Ya la ha firmado este usuario?
-        if ($petition->firmas()->where('users.id', Auth::id())->exists()) {
-            return back()->with('error', 'Ya has firmado esta petición');
+            // ¿Ya la ha firmado este usuario?
+            if ($petition->firmas()->where('users.id', Auth::id())->exists()) {
+                return back()->with('error', 'Ya has firmado esta petición');
+            }
+
+            $petition->firmas()->attach(Auth::id());     // guarda la firma en petition_user
+            $petition->firmantes = $petition->firmantes + 1;
+            $petition->save();
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
         }
 
-        $petition->firmas()->attach(Auth::id());          // guarda la firma en petition_user
-        $petition->firmantes = ($petition->firmantes ?? 0) + 1;
-        $petition->save();
-
         return back()->with('success', '¡Gracias por firmar!');
+    }
+
+    // =========================================================
+    //  AYUDANTE: sube la imagen y la guarda en la tabla files
+    // =========================================================
+
+    private function fileUpload(Request $request, $petitionId)
+    {
+        $archivo = $request->file('file');
+        $nombre  = time() . '_' . $archivo->getClientOriginalName();
+
+        // Se guarda en el sistema de archivos: public/peticiones
+        $archivo->move(public_path('peticiones'), $nombre);
+
+        // En la BBDD solo guardamos el nombre y la ruta
+        $file = new File();
+        $file->name        = $nombre;
+        $file->file_path   = 'peticiones/' . $nombre;
+        $file->petition_id = $petitionId;
+        $file->save();
+
+        return $file;
     }
 }

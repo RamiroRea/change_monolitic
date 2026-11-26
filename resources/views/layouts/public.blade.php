@@ -27,9 +27,6 @@
                 <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.create') }}">Iniciar una petición</a></li>
                 @auth
                     <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.mine') }}">Mis peticiones</a></li>
-                @endauth
-                @auth
-                    <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.mine') }}">Mis peticiones</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.peticionesfirmadas') }}">Firmadas</a></li>
                 @endauth
                 <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.index') }}">Explorar</a></li>
@@ -39,11 +36,28 @@
                 <a href="#" class="nav-link px-2"><i class="bi bi-search"></i></a>
 
                 @auth
-                    <span class="px-2">{{ Auth::user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="btn btn-borde btn-sm px-3">Cerrar sesión</button>
-                    </form>
+                    <!-- Desplegable del usuario: foto + nombre -->
+                    <div class="dropdown">
+                        <a href="#" class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                           data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle fs-4"></i>
+                            {{ Auth::user()->name }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                <i class="bi bi-person"></i> Editar perfil</a></li>
+                            <li><a class="dropdown-item" href="{{ route('peticiones.mine') }}">
+                                <i class="bi bi-list-ul"></i> Mis peticiones</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-box-arrow-right"></i> Cerrar sesión</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
                 @else
                     <a href="{{ route('register') }}" class="nav-link px-2">Registrarse</a>
                     <a href="{{ route('login') }}" class="btn btn-borde btn-sm px-3">Iniciar sesión</a>
@@ -55,6 +69,25 @@
 
 <!-- ===== CONTENIDO DE CADA PÁGINA ===== -->
 <main class="flex-grow-1">
+
+    <!-- Mensajes flash (se ven una sola vez, en cualquier página) -->
+    @if (session('error') || session('success'))
+        <div class="container mt-3">
+            @if (session('error'))
+                <div class="alert alert-danger alert-dismissible fade show">
+                    {{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+        </div>
+    @endif
+
     @yield('content')
 </main>
 
