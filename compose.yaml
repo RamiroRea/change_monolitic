@@ -1,0 +1,60 @@
+services:
+
+  # ---------- Laravel + PHP 8.3 + Apache ----------
+  app:
+    build: .
+    container_name: changeorg_app
+    ports:
+      - "8080:80"                 # http://localhost:8080
+    env_file: .env                # variables de Laravel
+    environment:
+      DB_HOST: db                 # nombre del servicio de MySQL dentro de la red
+      DB_PORT: 3306
+    depends_on:
+      db:
+        condition: service_healthy   # espera a que MySQL esté listo
+    volumes:
+      - peticiones:/var/www/html/public/peticiones   # imágenes subidas (persisten)
+    networks:
+      - changeorg
+    restart: unless-stopped
+
+  # ---------- MySQL ----------
+  db:
+    image: mysql:8.4
+    container_name: changeorg_db
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/mysql      # datos de la BBDD (persisten)
+    networks:
+      - changeorg
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # ---------- phpMyAdmin (solo para ver la BBDD en las pruebas) ----------
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: changeorg_phpmyadmin
+    ports:
+      - "8081:80"                 # http://localhost:8081
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+    networks:
+      - changeorg
+
+volumes:
+  dbdata:
+  peticiones:
+
+networks:
+  changeorg:

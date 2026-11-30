@@ -5,10 +5,10 @@ use App\Http\Controllers\PagesController;
 use App\Http\Controllers\PetitionController;
 use App\Http\Controllers\ProfileController;
 
-// ===== TU PÁGINA DE INICIO =====
+// ===== PÁGINA DE INICIO =====
 Route::get('/', [PagesController::class, 'home'])->name('home');
 
-// ===== TUS RUTAS DE PETICIONES =====
+// ===== RUTAS DE PETICIONES =====
 Route::controller(PetitionController::class)->group(function () {
     // Públicas
     Route::get('peticiones/index', 'index')->name('peticiones.index');
