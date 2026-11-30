@@ -49,16 +49,23 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="file" class="form-label">Cambiar imagen (opcional, máx. 5 MB)</label>
-                    @php $foto = $petition->files->first(); @endphp
-                    @if ($foto)
-                        <div class="mb-2">
-                            <img src="{{ asset($foto->file_path) }}" class="img-thumbnail" style="max-width: 200px">
+                    <label for="files" class="form-label">Cambiar imágenes (opcional, máximo 5, de 5 MB cada una)</label>
+
+                    <!-- Imágenes actuales -->
+                    @if ($petition->files->count() > 0)
+                        <div class="d-flex flex-wrap gap-2 mb-2">
+                            @foreach ($petition->files as $foto)
+                                <img src="{{ asset($foto->file_path) }}" class="img-thumbnail"
+                                     style="width: 120px; height: 120px; object-fit: cover;">
+                            @endforeach
                         </div>
+                        <div class="form-text mb-2">Si eliges imágenes nuevas, sustituirán a estas.</div>
                     @endif
-                    <input type="file" id="file" name="file" accept="image/*"
-                           class="form-control @error('file') is-invalid @enderror">
-                    @error('file') <div class="invalid-feedback">{{ $message }}</div> @enderror
+
+                    <input type="file" id="files" name="files[]" multiple accept="image/*"
+                           class="form-control @error('files') is-invalid @enderror @error('files.*') is-invalid @enderror">
+                    @error('files') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    @error('files.*') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
 
                 <button type="submit" class="btn btn-danger">Guardar cambios</button>

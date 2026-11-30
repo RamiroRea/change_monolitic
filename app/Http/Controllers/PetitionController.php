@@ -95,7 +95,8 @@ class PetitionController extends Controller
             'descripcion'  => 'required',
             'destinatario' => 'required|max:255',
             'categoria_id' => 'required|exists:categories,id',
-            'file'         => 'required|image|max:5120', // obligatoria, imagen, 5 MB
+            'files'   => 'required|array|max:5',      // al menos 1, como máximo 5
+            'files.*' => 'image|max:5120',            // cada una: imagen y 5 MB
         ]);
 
         try {
@@ -147,7 +148,8 @@ class PetitionController extends Controller
             'descripcion'  => 'required',
             'destinatario' => 'required|max:255',
             'categoria_id' => 'required|exists:categories,id',
-            'file'         => 'nullable|image|max:5120', // al editar, la imagen es opcional
+            'files'   => 'nullable|array|max:5',
+            'files.*' => 'image|max:5120', // al editar, la imagen es opcional
         ]);
 
         try {
@@ -164,8 +166,8 @@ class PetitionController extends Controller
             $petition->save();
 
             // Si sube una imagen nueva, sustituye a la anterior
-            if ($request->hasFile('file')) {
-                $petition->files()->delete();
+            if ($request->hasFile('files')) {
+                $petition->files()->delete();               // quita las anteriores
                 $this->fileUpload($request, $petition->id);
             }
         } catch (\Exception $e) {
@@ -223,19 +225,19 @@ class PetitionController extends Controller
 
     private function fileUpload(Request $request, $petitionId)
     {
-        $archivo = $request->file('file');
-        $nombre  = time() . '_' . $archivo->getClientOriginalName();
+        // Recorremos todas las imágenes enviadas
+        foreach ($request->file('files') as $archivo) {
+            $nombre = time() . '_' . uniqid() . '_' . $archivo->getClientOriginalName();
 
-        // Se guarda en el sistema de archivos: public/peticiones
-        $archivo->move(public_path('peticiones'), $nombre);
+            // Se guarda en el disco: public/peticiones
+            $archivo->move(public_path('peticiones'), $nombre);
 
-        // En la BBDD solo guardamos el nombre y la ruta
-        $file = new File();
-        $file->name        = $nombre;
-        $file->file_path   = 'peticiones/' . $nombre;
-        $file->petition_id = $petitionId;
-        $file->save();
-
-        return $file;
+            // Una fila en la tabla files por cada imagen
+            $file = new File();
+            $file->name        = $nombre;
+            $file->file_path   = 'peticiones/' . $nombre;
+            $file->petition_id = $petitionId;
+            $file->save();
+        }
     }
 }

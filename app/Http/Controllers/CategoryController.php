@@ -52,7 +52,7 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
 
         return response()->json([
-            'category_id' => $category->nombre,
+            'categoria_id' => $category->nombre,
             'total'    => $category->petitions()->count(),
         ]);
     }

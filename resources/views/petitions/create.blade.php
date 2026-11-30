@@ -49,10 +49,12 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="file" class="form-label">Imagen (obligatoria, máx. 5 MB)</label>
-                    <input type="file" id="file" name="file" accept="image/*"
-                           class="form-control @error('file') is-invalid @enderror">
-                    @error('file') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    <label for="files" class="form-label">Imágenes (mínimo 1, máximo 5, de 5 MB cada una)</label>
+                    <!-- files[] + multiple: permite elegir varias imágenes a la vez -->
+                    <input type="file" id="files" name="files[]" multiple accept="image/*"
+                           class="form-control @error('files') is-invalid @enderror @error('files.*') is-invalid @enderror">
+                    @error('files') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    @error('files.*') <div class="invalid-feedback">{{ $message }}</div> @enderror
                 </div>
 
                 <button type="submit" class="btn btn-danger">Publicar petición</button>

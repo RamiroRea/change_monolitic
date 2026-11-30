@@ -3,17 +3,45 @@
 @section('content')
 <div class="container my-4">
 
-    @php $foto = $petition->files->first(); @endphp
-
     <div class="card">
         <div class="card-body">
             <div class="row">
 
-                <!-- Imagen (de la tabla files) -->
+                <!-- Imágenes (de la tabla files) -->
                 <div class="col-12 col-lg-4 mb-4 mb-lg-0">
-                    @if ($foto)
-                        <img class="img-fluid rounded" src="{{ asset($foto->file_path) }}" alt="{{ $petition->titulo }}">
+
+                    @if ($petition->files->count() > 1)
+                        <!-- Varias imágenes: carrusel -->
+                        <div id="galeria" class="carousel slide">
+                            <div class="carousel-inner rounded">
+                                @foreach ($petition->files as $foto)
+                                    <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
+                                        <img src="{{ asset($foto->file_path) }}" class="d-block w-100" alt="{{ $petition->titulo }}">
+                                    </div>
+                                @endforeach
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#galeria" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#galeria" data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        </div>
+
+                        <!-- Miniaturas: al pulsar una, el carrusel va a esa imagen -->
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            @foreach ($petition->files as $foto)
+                                <img src="{{ asset($foto->file_path) }}" class="img-thumbnail"
+                                     style="width: 60px; height: 60px; object-fit: cover; cursor: pointer;"
+                                     data-bs-target="#galeria" data-bs-slide-to="{{ $loop->index }}">
+                            @endforeach
+                        </div>
+
+                    @elseif ($petition->files->count() == 1)
+                        <!-- Una sola imagen -->
+                        <img class="img-fluid rounded" src="{{ asset($petition->files->first()->file_path) }}" alt="{{ $petition->titulo }}">
                     @endif
+
                 </div>
 
                 <!-- Texto -->

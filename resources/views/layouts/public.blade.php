@@ -33,8 +33,6 @@
             </ul>
 
             <div class="d-flex align-items-center gap-2 pb-3 pb-lg-0">
-                <a href="#" class="nav-link px-2"><i class="bi bi-search"></i></a>
-
                 @auth
                     <!-- Desplegable del usuario: foto + nombre -->
                     <div class="dropdown">
