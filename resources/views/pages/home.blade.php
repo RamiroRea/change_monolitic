@@ -20,44 +20,30 @@
         </div>
     </header>
 
-    <!-- ===== VICTORIAS RECIENTES ===== -->
+    <!-- ===== VICTORIAS RECIENTES (peticiones aceptadas) ===== -->
     <section class="py-5 seccion-gris">
         <div class="container">
-            <h2 class="fw-bold mb-4">Victorias recientes</h2>
+            <h2 class="fw-bold mb-4">Peticiones recientes</h2>
             <div class="row g-4">
 
-                <div class="col-12 col-md-6 col-lg-4">
-                    <a href="{{ route('peticiones.index') }}" class="card tarjeta-victoria h-100 text-decoration-none">
-                        <img src="{{ asset('img/parque.jpg') }}" class="card-img-top" alt="Parque">
-                        <div class="card-body">
-                            <span class="etiqueta-victoria"><i class="bi bi-check-lg"></i> Victoria confirmada</span>
-                            <h3 class="h6 fw-bold mt-3">El ayuntamiento salva el parque del barrio y lo convierte en zona verde protegida</h3>
-                            <p class="small texto-gris mb-0">48.210 firmas</p>
-                        </div>
-                    </a>
-                </div>
+                @forelse ($victorias as $petition)
+                    @php $foto = $petition->files->first(); @endphp
 
-                <div class="col-12 col-md-6 col-lg-4">
-                    <a href="{{ route('peticiones.index') }}" class="card tarjeta-victoria h-100 text-decoration-none">
-                        <img src="{{ asset('img/aula.jpg') }}" class="card-img-top" alt="Escuela">
-                        <div class="card-body">
-                            <span class="etiqueta-victoria"><i class="bi bi-check-lg"></i> Victoria confirmada</span>
-                            <h3 class="h6 fw-bold mt-3">Instalan aire acondicionado en las aulas de un colegio público</h3>
-                            <p class="small texto-gris mb-0">22.987 firmas</p>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <a href="{{ route('peticiones.index') }}" class="card tarjeta-victoria h-100 text-decoration-none">
-                        <img src="{{ asset('img/refugio.jpg') }}" class="card-img-top" alt="Perro">
-                        <div class="card-body">
-                            <span class="etiqueta-victoria"><i class="bi bi-check-lg"></i> Victoria confirmada</span>
-                            <h3 class="h6 fw-bold mt-3">Se aprueba un refugio municipal para animales abandonados</h3>
-                            <p class="small texto-gris mb-0">105.344 firmas</p>
-                        </div>
-                    </a>
-                </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <a href="{{ route('peticiones.show', $petition->id) }}" class="card tarjeta-victoria h-100 text-decoration-none">
+                            @if ($foto)
+                                <img src="{{ asset($foto->file_path) }}" class="card-img-top"
+                                     style="height: 180px; object-fit: cover;" alt="{{ $petition->titulo }}">
+                            @endif
+                            <div class="card-body">
+                                <h3 class="h6 fw-bold mt-3">{{ $petition->titulo }}</h3>
+                                <p class="small texto-gris mb-0">{{ number_format($petition->firmantes, 0, ',', '.') }} firmas</p>
+                            </div>
+                        </a>
+                    </div>
+                @empty
+                    <p class="texto-gris">Todavía no hay peticiones. ¡Inicia una petición!</p>
+                @endforelse
 
             </div>
         </div>
@@ -88,41 +74,52 @@
     </section>
 
     <!-- ===== DESCUBRE PETICIONES ===== -->
-    <section class="py-5 seccion-gris">
+    <section id="descubre" class="py-5 seccion-gris">
         <div class="container">
             <h2 class="fw-bold mb-3">Descubre peticiones</h2>
+
+            <!-- Botones: Popular + una por categoría -->
             <div class="mb-4">
-                <a href="{{ route('peticiones.index') }}" class="tema activo">Popular</a>
-                <a href="{{ route('peticiones.index') }}" class="tema">Medio ambiente</a>
-                <a href="{{ route('peticiones.index') }}" class="tema">Animales</a>
-                <a href="{{ route('peticiones.index') }}" class="tema">Educación</a>
-                <a href="{{ route('peticiones.index') }}" class="tema">Salud</a>
-                <a href="{{ route('peticiones.index') }}" class="tema">Derechos humanos</a>
+                <a href="{{ route('home') }}#descubre"
+                   class="tema {{ $categoriaId ? '' : 'activo' }}">Popular</a>
+
+                @foreach ($categories as $category)
+                    <a href="{{ route('home', ['categoria' => $category->id]) }}#descubre"
+                       class="tema {{ $categoriaId == $category->id ? 'activo' : '' }}">{{ $category->name }}</a>
+                @endforeach
             </div>
 
+            <!-- Tarjetas -->
+            @php $objetivo = 300000; @endphp
             <div class="row g-4">
-                <div class="col-12 col-md-6">
-                    <a href="{{ route('peticiones.index') }}" class="tarjeta-peticion h-100">
-                        <img src="{{ asset('img/bus.jpg') }}" alt="Autobús">
-                        <div class="p-3">
-                            <h3>Más frecuencia de autobuses nocturnos en mi ciudad</h3>
-                            <p class="small texto-gris mb-2">Iniciada por Laura M.</p>
-                            <div class="progress mb-1"><div class="progress-bar" style="width: 64%"></div></div>
-                            <p class="small mb-0"><strong>6.412</strong> firmas · objetivo 10.000</p>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-12 col-md-6">
-                    <a href="{{ route('peticiones.index') }}" class="tarjeta-peticion h-100">
-                        <img src="{{ asset('img/bosque.jpg') }}" alt="Bosque">
-                        <div class="p-3">
-                            <h3>Protejamos el bosque de ribera del río</h3>
-                            <p class="small texto-gris mb-2">Iniciada por Asociación Vecinal Río Verde</p>
-                            <div class="progress mb-1"><div class="progress-bar" style="width: 82%"></div></div>
-                            <p class="small mb-0"><strong>41.030</strong> firmas · objetivo 50.000</p>
-                        </div>
-                    </a>
-                </div>
+                @forelse ($destacadas as $petition)
+                    @php
+                        $foto = $petition->files->first();
+                        $porcentaje = min(100, $petition->firmantes / $objetivo * 100);
+                    @endphp
+
+                    <div class="col-12 col-md-6">
+                        <a href="{{ route('peticiones.show', $petition->id) }}" class="tarjeta-peticion h-100">
+                            @if ($foto)
+                                <img src="{{ asset($foto->file_path) }}" alt="{{ $petition->titulo }}"
+                                     style="height: 180px; object-fit: cover;">
+                            @endif
+                            <div class="p-3">
+                                <h3>{{ $petition->titulo }}</h3>
+                                <p class="small texto-gris mb-2">Iniciada por {{ $petition->user->name ?? 'Anónimo' }}</p>
+                                <div class="progress mb-1">
+                                    <div class="progress-bar" style="width: {{ $porcentaje }}%"></div>
+                                </div>
+                                <p class="small mb-0">
+                                    <strong>{{ number_format($petition->firmantes, 0, ',', '.') }}</strong> firmas
+                                    · objetivo {{ number_format($objetivo, 0, ',', '.') }}
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                @empty
+                    <p class="texto-gris">No hay peticiones en esta categoría todavía.</p>
+                @endforelse
             </div>
 
             <div class="text-center mt-4">

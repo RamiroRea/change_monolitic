@@ -71,12 +71,17 @@
                         @if (Auth::id() == $petition->user_id)
                             <a href="{{ route('peticiones.edit', $petition->id) }}" class="btn btn-outline-primary ms-2">Editar</a>
 
-                            <form action="{{ route('peticiones.delete', $petition->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger ms-2"
-                                        onclick="return confirm('¿Seguro que quieres borrarla?')">Borrar</button>
-                            </form>
+                            @if ($petition->firmas()->exists())
+                                <button type="button" class="btn btn-outline-secondary ms-2" disabled
+                                        title="No se puede borrar: ya tiene firmas">Borrar</button>
+                            @else
+                                <form action="{{ route('peticiones.delete', $petition->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-outline-danger ms-2"
+                                            onclick="return confirm('¿Seguro que quieres borrarla?')">Borrar</button>
+                                </form>
+                            @endif
                         @endif
                     @endauth
                 </div>

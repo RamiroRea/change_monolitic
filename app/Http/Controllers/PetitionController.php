@@ -184,12 +184,17 @@ class PetitionController extends Controller
         try {
             $petition = Petition::findOrFail($id);
 
+            // Solo el creador puede borrarla
             if ($petition->user_id != Auth::id()) {
                 return redirect()->route('peticiones.index')->with('error', 'No puedes borrar esta petición');
             }
 
-            $petition->firmas()->detach(); // quita sus firmas (petition_user)
-            $petition->delete();           // sus files se borran solos (cascade)
+            // Si ya tiene firmas, no se puede borrar
+            if ($petition->firmas()->exists()) {
+                return back()->with('error', 'No puedes borrar una petición que ya tiene firmas');
+            }
+
+            $petition->delete();   // sus files se borran solos (cascade)
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
         }

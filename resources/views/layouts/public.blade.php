@@ -31,7 +31,6 @@
                 @endauth
                 <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.index') }}">Explorar</a></li>
             </ul>
-
             <div class="d-flex align-items-center gap-2 pb-3 pb-lg-0">
                 @auth
                     <!-- Desplegable del usuario: foto + nombre -->
