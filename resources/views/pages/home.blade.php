@@ -10,9 +10,9 @@
                     <h1>La plataforma mundial para el cambio</h1>
                     <p class="fs-5 texto-gris mt-3">
                         <span class="contador">612.430.881</span> personas pasando a la acción.
-                        <a href="{{ route('peticiones.index') }}" class="text-decoration-underline">Victorias cada día.</a>
+                        <a href="{{ route('petitions.index') }}" class="text-decoration-underline">Victorias cada día.</a>
                     </p>
-                    <a href="{{ route('peticiones.create') }}" class="btn btn-rojo btn-lg px-5 py-3 mt-3">
+                    <a href="{{ route('petitions.create') }}" class="btn btn-rojo btn-lg px-5 py-3 mt-3">
                         Iniciar una petición
                     </a>
                 </div>
@@ -20,7 +20,7 @@
         </div>
     </header>
 
-    <!-- ===== VICTORIAS RECIENTES (peticiones aceptadas) ===== -->
+    <!-- ===== VICTORIAS RECIENTES (petitions aceptadas) ===== -->
     <section class="py-5 seccion-gris">
         <div class="container">
             <h2 class="fw-bold mb-4">Peticiones recientes</h2>
@@ -30,7 +30,7 @@
                     @php $foto = $petition->files->first(); @endphp
 
                     <div class="col-12 col-md-6 col-lg-4">
-                        <a href="{{ route('peticiones.show', $petition->id) }}" class="card tarjeta-victoria h-100 text-decoration-none">
+                        <a href="{{ route('petitions.show', $petition->id) }}" class="card tarjeta-victoria h-100 text-decoration-none">
                             @if ($foto)
                                 <img src="{{ asset($foto->file_path) }}" class="card-img-top"
                                      style="height: 180px; object-fit: cover;" alt="{{ $petition->titulo }}">
@@ -99,7 +99,7 @@
                     @endphp
 
                     <div class="col-12 col-md-6">
-                        <a href="{{ route('peticiones.show', $petition->id) }}" class="tarjeta-peticion h-100">
+                        <a href="{{ route('petitions.show', $petition->id) }}" class="tarjeta-peticion h-100">
                             @if ($foto)
                                 <img src="{{ asset($foto->file_path) }}" alt="{{ $petition->titulo }}"
                                      style="height: 180px; object-fit: cover;">
@@ -123,7 +123,7 @@
             </div>
 
             <div class="text-center mt-4">
-                <a href="{{ route('peticiones.index') }}" class="btn btn-borde px-4">Ver más peticiones</a>
+                <a href="{{ route('petitions.index') }}" class="btn btn-borde px-4">Ver más peticiones</a>
             </div>
         </div>
     </section>

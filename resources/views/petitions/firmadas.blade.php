@@ -8,7 +8,7 @@
     @if ($petitions->isEmpty())
         <div class="alert alert-info">
             Todavía no has firmado ninguna petición.
-            <a href="{{ route('peticiones.index') }}">Descubre peticiones</a>
+            <a href="{{ route('petitions.index') }}">Descubre peticiones</a>
         </div>
     @endif
 
@@ -41,7 +41,7 @@
                             <strong>{{ $petition->firmantes }} personas han firmado</strong>
                             <span class="text-muted">de un objetivo de 300.000 firmas</span>
                         </p>
-                        <a href="{{ route('peticiones.show', $petition->id) }}" class="btn btn-danger">Ver petición</a>
+                        <a href="{{ route('petitions.show', $petition->id) }}" class="btn btn-danger">Ver petición</a>
                     </div>
 
                 </div>

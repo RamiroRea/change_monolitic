@@ -24,7 +24,7 @@ class PagesController extends Controller
             // Botones de categorías
             $categories = Category::all();
 
-            // Descubre peticiones: las 2 aceptadas con más firmas
+            // Descubre petitions: las 2 aceptadas con más firmas
             $query = Petition::with(['files', 'user'])->where('estado', 'aceptada');
 
             if ($categoriaId) {
@@ -44,7 +44,7 @@ class PagesController extends Controller
 
     public function peticiones()
     {
-        return view('pages.peticiones');
+        return view('pages.petitions');
     }
 
     public function peticion()

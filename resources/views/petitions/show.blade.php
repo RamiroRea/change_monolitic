@@ -61,36 +61,36 @@
                     </p>
 
                     <!-- Firmar -->
-                    <form action="{{ route('peticiones.firmar', $petition->id) }}" method="POST" class="d-inline">
+                    <form action="{{ route('petitions.firmar', $petition->id) }}" method="POST" class="d-inline">
                         @csrf
                         <button type="submit" class="btn btn-success">Firma esta petición</button>
                     </form>
 
-                    <!-- Editar y borrar: solo el creador -->
-                    @auth
-                        @if (Auth::id() == $petition->user_id)
-                            <a href="{{ route('peticiones.edit', $petition->id) }}" class="btn btn-outline-primary ms-2">Editar</a>
+                    <!-- Editar y borrar: lo decide la PetitionPolicy (el creador o un admin) -->
+                    @can('update', $petition)
+                        <a href="{{ route('petitions.edit', $petition->id) }}" class="btn btn-outline-primary ms-2">Editar</a>
+                    @endcan
 
-                            @if ($petition->firmas()->exists())
-                                <button type="button" class="btn btn-outline-secondary ms-2" disabled
-                                        title="No se puede borrar: ya tiene firmas">Borrar</button>
-                            @else
-                                <form action="{{ route('peticiones.delete', $petition->id) }}" method="POST" class="d-inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-outline-danger ms-2"
-                                            onclick="return confirm('¿Seguro que quieres borrarla?')">Borrar</button>
-                                </form>
-                            @endif
+                    @can('delete', $petition)
+                        @if ($petition->firmas()->exists())
+                            <button type="button" class="btn btn-outline-secondary ms-2" disabled
+                                    title="No se puede borrar: ya tiene firmas">Borrar</button>
+                        @else
+                            <form action="{{ route('petitions.delete', $petition->id) }}" method="POST" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-outline-danger ms-2"
+                                        onclick="return confirm('¿Seguro que quieres borrarla?')">Borrar</button>
+                            </form>
                         @endif
-                    @endauth
+                    @endcan
                 </div>
 
             </div>
         </div>
     </div>
 
-    <a href="{{ route('peticiones.index') }}" class="btn btn-outline-secondary mt-3">← Volver</a>
+    <a href="{{ route('petitions.index') }}" class="btn btn-outline-secondary mt-3">← Volver</a>
 
 </div>
 @endsection

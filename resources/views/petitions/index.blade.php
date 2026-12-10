@@ -3,7 +3,7 @@
 @section('content')
 <div class="container my-4">
 
-    <h1 class="mb-4">{{ $heading ?? 'Descubrir peticiones' }}</h1>
+    <h1 class="mb-4">{{ $heading ?? 'Descubrir petitions' }}</h1>
 
     @if ($petitions->isEmpty())
         <p class="text-muted">No hay peticiones todavía.</p>
@@ -34,7 +34,7 @@
                             <strong>{{ $petition->firmantes }} personas han firmado</strong>
                             <span class="text-muted">de un objetivo de 300.000 firmas</span>
                         </p>
-                        <a href="{{ route('peticiones.show', $petition->id) }}" class="btn btn-danger">Entrar</a>
+                        <a href="{{ route('petitions.show', $petition->id) }}" class="btn btn-danger">Entrar</a>
                     </div>
 
                 </div>

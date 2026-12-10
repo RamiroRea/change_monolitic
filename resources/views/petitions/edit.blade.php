@@ -7,7 +7,7 @@
 
             <h1 class="mb-4">Editar petición</h1>
 
-            <form action="{{ route('peticiones.update', $petition->id) }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('petitions.update', $petition->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
 
@@ -69,7 +69,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-danger">Guardar cambios</button>
-                <a href="{{ route('peticiones.show', $petition->id) }}" class="btn btn-outline-secondary ms-2">Cancelar</a>
+                <a href="{{ route('petitions.show', $petition->id) }}" class="btn btn-outline-secondary ms-2">Cancelar</a>
             </form>
 
         </div>

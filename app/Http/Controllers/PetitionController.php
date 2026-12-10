@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\File;
 use App\Models\Petition;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,7 +26,7 @@ class PetitionController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        $heading = 'Descubrir peticiones';
+        $heading = 'Descubrir petitions';
         return view('petitions.index', compact('petitions', 'heading'));
     }
 
@@ -35,7 +36,7 @@ class PetitionController extends Controller
         try {
             $petition = Petition::findOrFail($id);
         } catch (\Exception $e) {
-            return redirect()->route('peticiones.index')->with('error', 'La petición no existe');
+            return redirect()->route('petitions.index')->with('error', 'La petición no existe');
         }
 
         return view('petitions.show', compact('petition'));
@@ -45,7 +46,7 @@ class PetitionController extends Controller
     //  CON SESIÓN (protegidas con middleware('auth') en web.php)
     // =========================================================
 
-    // Las peticiones que he creado yo
+    // Las petitions que he creado yo
     public function listMine()
     {
         try {
@@ -56,11 +57,11 @@ class PetitionController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        $heading = 'Mis peticiones';
+        $heading = 'Mis petitions';
         return view('petitions.index', compact('petitions', 'heading'));
     }
 
-    // Las peticiones que he firmado
+    // Las petitions que he firmado
     public function peticionesFirmadas()
     {
         try {
@@ -117,7 +118,7 @@ class PetitionController extends Controller
             return back()->with('error', 'Error creando la petición: ' . $e->getMessage())->withInput();
         }
 
-        return redirect()->route('peticiones.mine')->with('success', 'Petición creada. Está pendiente de aceptar.');
+        return redirect()->route('petitions.mine')->with('success', 'Petición creada. Está pendiente de aceptar.');
     }
 
     // ----- EDITAR -----
@@ -128,11 +129,11 @@ class PetitionController extends Controller
         try {
             $petition = Petition::findOrFail($id);
 
-            if ($petition->user_id != Auth::id()) {
-                return redirect()->route('peticiones.index')->with('error', 'No puedes editar esta petición');
-            }
+            $this->authorize('update', $petition);   // PetitionPolicy@update: solo el creador o un admin
 
             $categories = Category::all();
+        } catch (AuthorizationException $e) {
+            return redirect()->route('petitions.index')->with('error', 'No puedes editar esta petición');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
         }
@@ -155,9 +156,7 @@ class PetitionController extends Controller
         try {
             $petition = Petition::findOrFail($id);
 
-            if ($petition->user_id != Auth::id()) {
-                return redirect()->route('peticiones.index')->with('error', 'No puedes editar esta petición');
-            }
+            $this->authorize('update', $petition);   // PetitionPolicy@update: solo el creador o un admin
 
             $petition->titulo       = $request->titulo;
             $petition->descripcion  = $request->descripcion;
@@ -170,11 +169,13 @@ class PetitionController extends Controller
                 $petition->files()->delete();               // quita las anteriores
                 $this->fileUpload($request, $petition->id);
             }
+        } catch (AuthorizationException $e) {
+            return redirect()->route('petitions.index')->with('error', 'No puedes editar esta petición');
         } catch (\Exception $e) {
             return back()->with('error', 'Error actualizando la petición: ' . $e->getMessage())->withInput();
         }
 
-        return redirect()->route('peticiones.show', $petition->id)->with('success', 'Petición actualizada');
+        return redirect()->route('petitions.show', $petition->id)->with('success', 'Petición actualizada');
     }
 
     // ----- BORRAR -----
@@ -184,22 +185,21 @@ class PetitionController extends Controller
         try {
             $petition = Petition::findOrFail($id);
 
-            // Solo el creador puede borrarla
-            if ($petition->user_id != Auth::id()) {
-                return redirect()->route('peticiones.index')->with('error', 'No puedes borrar esta petición');
-            }
+            $this->authorize('delete', $petition);   // PetitionPolicy@delete: solo el creador o un admin
 
             // Si ya tiene firmas, no se puede borrar
             if ($petition->firmas()->exists()) {
                 return back()->with('error', 'No puedes borrar una petición que ya tiene firmas');
             }
 
-            $petition->delete();   // sus files se borran solos (cascade)
+            $petition->delete();           // sus files se borran solos (cascade)
+        } catch (AuthorizationException $e) {
+            return redirect()->route('petitions.index')->with('error', 'No tienes permiso para borrar esta petición');
         } catch (\Exception $e) {
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('peticiones.mine')->with('success', 'Petición borrada');
+        return redirect()->route('petitions.mine')->with('success', 'Petición borrada');
     }
 
     // ----- FIRMAR -----
@@ -234,13 +234,13 @@ class PetitionController extends Controller
         foreach ($request->file('files') as $archivo) {
             $nombre = time() . '_' . uniqid() . '_' . $archivo->getClientOriginalName();
 
-            // Se guarda en el disco: public/peticiones
-            $archivo->move(public_path('peticiones'), $nombre);
+            // Se guarda en el disco: public/petitions
+            $archivo->move(public_path('petitions'), $nombre);
 
             // Una fila en la tabla files por cada imagen
             $file = new File();
             $file->name        = $nombre;
-            $file->file_path   = 'peticiones/' . $nombre;
+            $file->file_path   = 'petitions/' . $nombre;
             $file->petition_id = $petitionId;
             $file->save();
         }

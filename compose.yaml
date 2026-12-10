@@ -14,7 +14,7 @@ services:
       db:
         condition: service_healthy   # espera a que MySQL esté listo
     volumes:
-      - peticiones:/var/www/html/public/peticiones   # imágenes subidas (persisten)
+      - petitions:/var/www/html/public/petitions   # imágenes subidas (persisten)
     networks:
       - changeorg
     restart: unless-stopped

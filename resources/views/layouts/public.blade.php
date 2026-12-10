@@ -24,14 +24,17 @@
 
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav me-auto ms-lg-4">
-                <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.create') }}">Iniciar una petición</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('petitions.create') }}">Iniciar una petición</a></li>
                 @auth
-                    <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.mine') }}">Mis peticiones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.peticionesfirmadas') }}">Firmadas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('petitions.mine') }}">Mis peticiones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('petitions.peticionesfirmadas') }}">Firmadas</a></li>
                 @endauth
-                <li class="nav-item"><a class="nav-link" href="{{ route('peticiones.index') }}">Explorar</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('petitions.index') }}">Explorar</a></li>
             </ul>
+
             <div class="d-flex align-items-center gap-2 pb-3 pb-lg-0">
+                <a href="#" class="nav-link px-2"><i class="bi bi-search"></i></a>
+
                 @auth
                     <!-- Desplegable del usuario: foto + nombre -->
                     <div class="dropdown">
@@ -41,9 +44,14 @@
                             {{ Auth::user()->name }}
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            @if (Auth::user()->role_id == 2)
+                                <li><a class="dropdown-item fw-bold" href="{{ route('admin.home') }}">
+                                    <i class="bi bi-speedometer2"></i> Panel de administración</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                            @endif
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
                                 <i class="bi bi-person"></i> Editar perfil</a></li>
-                            <li><a class="dropdown-item" href="{{ route('peticiones.mine') }}">
+                            <li><a class="dropdown-item" href="{{ route('petitions.mine') }}">
                                 <i class="bi bi-list-ul"></i> Mis peticiones</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>

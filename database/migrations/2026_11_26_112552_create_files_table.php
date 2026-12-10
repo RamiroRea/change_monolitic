@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('files', function (Blueprint $table) {
             $table->id();
             $table->string('name')->nullable();       // nombre del archivo
-            $table->string('file_path')->nullable();  // ruta: peticiones/nombre.jpg
+            $table->string('file_path')->nullable();  // ruta: petitions/nombre.jpg
             // Si se borra la petición, se borran sus archivos (cascade)
             $table->foreignId('petition_id')->references('id')->on('petitions')->onDelete('cascade');
             $table->timestamps();

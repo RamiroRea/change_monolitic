@@ -8,7 +8,7 @@
             <h1 class="mb-4">Inicia una petición</h1>
 
             <!-- enctype es OBLIGATORIO para subir archivos -->
-            <form action="{{ route('peticiones.store') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('petitions.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="mb-3">

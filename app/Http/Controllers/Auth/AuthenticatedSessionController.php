@@ -25,8 +25,12 @@ class AuthenticatedSessionController extends Controller
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
-
         $request->session()->regenerate();
+
+        // El admin va a su panel; el resto, a la home
+        if (Auth::user()->role_id == 2) {
+            return redirect()->route('admin.home');
+        }
 
         return redirect()->intended(route('home'));
     }
