@@ -46,6 +46,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    // Peticiones que ha creado el usuario (1:N)
+    public function petitions()
+    {
+        return $this->hasMany(Petition::class);
+    }
+
+    // Peticiones que ha firmado el usuario (N:M, tabla petition_user)
     public function firmas()
     {
         return $this->belongsToMany(Petition::class)->withTimestamps();

@@ -11,6 +11,6 @@ class Category extends Model
     use HasFactory;
     protected $fillable=['name'];
     public function petitions():HasMany{
-        return $this->hasMany(Petition::class);
+        return $this->hasMany(Petition::class, 'categoria_id');
     }
 }
