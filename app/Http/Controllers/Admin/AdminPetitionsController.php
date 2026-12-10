@@ -11,16 +11,16 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminPetitionsController extends Controller
 {
-    // Lista de TODAS las petitions (filtro opcional por estado)
+    // Lista de TODAS las peticiones (filtro opcional por estado)
     public function index(Request $request)
     {
-        $estado = $request->query('estado');
+        $status = $request->query('status');
 
         try {
             $query = Petition::with(['user', 'category'])->orderBy('created_at', 'desc');
 
-            if ($estado == 'pendiente' || $estado == 'aceptada') {
-                $query->where('estado', $estado);
+            if ($status == 'pendiente' || $status == 'aceptada') {
+                $query->where('estado', $status);
             }
 
             $petitions = $query->paginate(10)->withQueryString();
@@ -28,7 +28,7 @@ class AdminPetitionsController extends Controller
             return redirect('/')->with('error', $e->getMessage());
         }
 
-        return view('admin.petitions.index', compact('petitions', 'estado'));
+        return view('admin.petitions.index', compact('petitions', 'status'));
     }
 
     // Detalle de una petición, con sus imágenes y quién la ha firmado
@@ -37,7 +37,7 @@ class AdminPetitionsController extends Controller
         try {
             $petition = Petition::with(['user', 'category', 'files', 'firmas'])->findOrFail($id);
         } catch (\Exception $e) {
-            return redirect()->route('admin.petitions.index')->with('error', 'La petición no existe');
+            return redirect()->route('adminpetitions.index')->with('error', 'La petición no existe');
         }
 
         return view('admin.petitions.show', compact('petition'));
@@ -85,7 +85,7 @@ class AdminPetitionsController extends Controller
             return back()->with('error', 'Error creando la petición: ' . $e->getMessage())->withInput();
         }
 
-        return redirect()->route('admin.petitions.index')->with('success', 'Petición creada');
+        return redirect()->route('adminpetitions.index')->with('success', 'Petición creada');
     }
 
     // Formulario con los datos de la petición
@@ -95,7 +95,7 @@ class AdminPetitionsController extends Controller
             $petition = Petition::with('files')->findOrFail($id);
             $categories = Category::all();
         } catch (\Exception $e) {
-            return redirect()->route('admin.petitions.index')->with('error', 'La petición no existe');
+            return redirect()->route('adminpetitions.index')->with('error', 'La petición no existe');
         }
 
         return view('admin.petitions.edit-add', compact('petition', 'categories'));
@@ -132,7 +132,7 @@ class AdminPetitionsController extends Controller
             return back()->with('error', 'Error actualizando la petición: ' . $e->getMessage())->withInput();
         }
 
-        return redirect()->route('admin.petitions.index')->with('success', 'Petición actualizada');
+        return redirect()->route('adminpetitions.index')->with('success', 'Petición actualizada');
     }
 
     // Borrar: solo si NO tiene firmas
@@ -150,11 +150,11 @@ class AdminPetitionsController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('admin.petitions.index')->with('success', 'Petición borrada');
+        return redirect()->route('adminpetitions.index')->with('success', 'Petición borrada');
     }
 
     // Cambiar el estado: pendiente <-> aceptada
-    public function cambiarEstado($id)
+    public function changeStatus($id)
     {
         try {
             $petition = Petition::findOrFail($id);
@@ -172,11 +172,11 @@ class AdminPetitionsController extends Controller
     {
         foreach ($request->file('files') as $archivo) {
             $nombre = time() . '_' . uniqid() . '_' . $archivo->getClientOriginalName();
-            $archivo->move(public_path('petitions'), $nombre);
+            $archivo->move(public_path('peticiones'), $nombre);
 
             $file = new File();
             $file->name        = $nombre;
-            $file->file_path   = 'petitions/' . $nombre;
+            $file->file_path   = 'peticiones/' . $nombre;
             $file->petition_id = $petitionId;
             $file->save();
         }

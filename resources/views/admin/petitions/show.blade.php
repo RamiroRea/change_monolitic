@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
-<a href="{{ route('admin.petitions.index') }}" class="btn btn-sm btn-outline-secondary mb-3">← Volver</a>
+<a href="{{ route('adminpetitions.index') }}" class="btn btn-sm btn-outline-secondary mb-3">← Volver</a>
 
 <div class="card mb-4">
     <div class="card-body">
@@ -27,7 +27,7 @@
             </div>
         @endif
 
-        <a href="{{ route('admin.petitions.edit', $petition->id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i> Editar</a>
+        <a href="{{ route('adminpetitions.edit', $petition->id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i> Editar</a>
     </div>
 </div>
 

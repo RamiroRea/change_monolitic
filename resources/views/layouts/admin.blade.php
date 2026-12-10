@@ -16,19 +16,19 @@
             <span class="text-danger">change.org</span> · Admin
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminMenu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="menuAdmin">
+        <div class="collapse navbar-collapse" id="adminMenu">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('admin.home', 'adminpetitions.*') ? 'active' : '' }}"
-                       href="{{ route('admin.petitions.index') }}"><i class="bi bi-megaphone"></i> Peticiones</a>
+                       href="{{ route('adminpetitions.index') }}"><i class="bi bi-megaphone"></i> Peticiones</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('admincategories.*') ? 'active' : '' }}"
-                       href="{{ route('admincategorias.index') }}"><i class="bi bi-tags"></i> Categorías</a>
+                       href="{{ route('admincategories.index') }}"><i class="bi bi-tags"></i> Categorías</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('adminusers.*') ? 'active' : '' }}"

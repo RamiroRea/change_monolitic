@@ -26,7 +26,7 @@ class PetitionController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        $heading = 'Descubrir petitions';
+        $heading = 'Descubrir peticiones';
         return view('petitions.index', compact('petitions', 'heading'));
     }
 
@@ -46,7 +46,7 @@ class PetitionController extends Controller
     //  CON SESIÓN (protegidas con middleware('auth') en web.php)
     // =========================================================
 
-    // Las petitions que he creado yo
+    // Las peticiones que he creado yo
     public function listMine()
     {
         try {
@@ -57,11 +57,11 @@ class PetitionController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        $heading = 'Mis petitions';
+        $heading = 'Mis peticiones';
         return view('petitions.index', compact('petitions', 'heading'));
     }
 
-    // Las petitions que he firmado
+    // Las peticiones que he firmado
     public function peticionesFirmadas()
     {
         try {
@@ -234,13 +234,13 @@ class PetitionController extends Controller
         foreach ($request->file('files') as $archivo) {
             $nombre = time() . '_' . uniqid() . '_' . $archivo->getClientOriginalName();
 
-            // Se guarda en el disco: public/petitions
-            $archivo->move(public_path('petitions'), $nombre);
+            // Se guarda en el disco: public/peticiones
+            $archivo->move(public_path('peticiones'), $nombre);
 
             // Una fila en la tabla files por cada imagen
             $file = new File();
             $file->name        = $nombre;
-            $file->file_path   = 'petitions/' . $nombre;
+            $file->file_path   = 'peticiones/' . $nombre;
             $file->petition_id = $petitionId;
             $file->save();
         }

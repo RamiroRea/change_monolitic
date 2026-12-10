@@ -36,7 +36,7 @@
                             <a href="{{ route('adminusers.edit', $user->id) }}" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
 
                             @if ($user->id == Auth::id() || $user->firmas_count > 0 || $user->petitions_count > 0)
-                                <!-- No se puede borrar: es uno mismo, o tiene firmas o petitions -->
+                                <!-- No se puede borrar: es uno mismo, o tiene firmas o peticiones -->
                                 <button type="button" class="btn btn-sm btn-outline-secondary" disabled
                                         title="No se puede borrar"><i class="bi bi-trash"></i></button>
                             @else

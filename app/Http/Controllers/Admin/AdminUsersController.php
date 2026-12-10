@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AdminUsersController extends Controller
 {
-    // Lista de usuarios con cuántas petitions han creado y firmado
+    // Lista de usuarios con cuántas peticiones han creado y firmado
     public function index()
     {
         try {
@@ -61,7 +61,7 @@ class AdminUsersController extends Controller
         return redirect()->route('adminusers.index')->with('success', 'Usuario actualizado');
     }
 
-    // Borrar: solo si no ha firmado ni creado petitions
+    // Borrar: solo si no ha firmado ni creado peticiones
     public function delete($id)
     {
         try {
@@ -72,11 +72,11 @@ class AdminUsersController extends Controller
             }
 
             if ($user->firmas()->exists()) {
-                return back()->with('error', 'No se puede borrar un usuario que ha firmado petitions');
+                return back()->with('error', 'No se puede borrar un usuario que ha firmado peticiones');
             }
 
             if ($user->petitions()->exists()) {
-                return back()->with('error', 'No se puede borrar un usuario que ha creado petitions');
+                return back()->with('error', 'No se puede borrar un usuario que ha creado peticiones');
             }
 
             $user->delete();

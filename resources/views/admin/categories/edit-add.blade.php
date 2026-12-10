@@ -3,13 +3,13 @@
 {{-- Un solo formulario para crear y editar: si $category es null, es una categoría nueva --}}
 
 @section('content')
-<a href="{{ route('admincategorias.index') }}" class="btn btn-sm btn-outline-secondary mb-3">← Volver</a>
+<a href="{{ route('admincategories.index') }}" class="btn btn-sm btn-outline-secondary mb-3">← Volver</a>
 
 <h1 class="h3 mb-4">{{ $category ? 'Editar categoría' : 'Nueva categoría' }}</h1>
 
 <div class="card" style="max-width: 600px;">
     <div class="card-body">
-        <form action="{{ $category ? route('admincategorias.update', $category->id) : route('admincategorias.store') }}" method="POST">
+        <form action="{{ $category ? route('admincategories.update', $category->id) : route('admincategories.store') }}" method="POST">
             @csrf
             @if ($category)
                 @method('PUT')

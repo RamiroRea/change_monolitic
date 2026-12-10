@@ -14,42 +14,42 @@ Route::get('/', [PagesController::class, 'home'])->name('home');
 // ===== RUTAS DE PETICIONES =====
 Route::controller(PetitionController::class)->group(function () {
     // Públicas
-    Route::get('petitions/index', 'index')->name('petitions.index');
-    Route::get('petitions/{id}', 'show')->name('petitions.show');
+    Route::get('peticiones/index', 'index')->name('petitions.index');
+    Route::get('peticiones/{id}', 'show')->name('petitions.show');
 
     // Solo con sesión iniciada
     Route::middleware('auth')->group(function () {
         Route::get('mispeticiones', 'listMine')->name('petitions.mine');
         Route::get('peticionesfirmadas', 'peticionesFirmadas')->name('petitions.peticionesfirmadas');
         Route::get('peticion/add', 'create')->name('petitions.create');
-        Route::post('petition', 'store')->name('petitions.store');
-        Route::get('petitions/edit/{id}', 'edit')->name('petitions.edit');
-        Route::put('petitions/{id}', 'update')->name('petitions.update');
-        Route::delete('petitions/{id}', 'delete')->name('petitions.delete');
-        Route::post('petitions/firmar/{id}', 'firmar')->name('petitions.firmar');
+        Route::post('peticion', 'store')->name('petitions.store');
+        Route::get('peticiones/edit/{id}', 'edit')->name('petitions.edit');
+        Route::put('peticiones/{id}', 'update')->name('petitions.update');
+        Route::delete('peticiones/{id}', 'delete')->name('petitions.delete');
+        Route::post('peticiones/firmar/{id}', 'firmar')->name('petitions.firmar');
     });
 });
 
 // ===== PANEL DE ADMINISTRACIÓN (solo role_id = 2) =====
 Route::middleware('admin')->controller(AdminPetitionsController::class)->group(function () {
     Route::get('admin', 'index')->name('admin.home');
-    Route::get('admin/petitions/index', 'index')->name('admin.petitions.index');
-    Route::get('admin/petition/add', 'create')->name('admin.petitions.create');
-    Route::post('admin/petitions', 'store')->name('admin.petitions.store');
-    Route::get('admin/petitions/edit/{id}', 'edit')->name('admin.petitions.edit');
-    Route::put('admin/petitions/estado/{id}', 'cambiarEstado')->name('admin.petitions.estado');
-    Route::get('admin/petitions/{id}', 'show')->name('admin.petitions.show');
-    Route::put('admin/petitions/{id}', 'update')->name('admin.petitions.update');
-    Route::delete('admin/petitions/{id}', 'delete')->name('admin.petitions.delete');
+    Route::get('admin/petitions/index', 'index')->name('adminpetitions.index');
+    Route::get('admin/petitions/add', 'create')->name('adminpetitions.create');
+    Route::post('admin/petitions', 'store')->name('adminpetitions.store');
+    Route::get('admin/petitions/edit/{id}', 'edit')->name('adminpetitions.edit');
+    Route::put('admin/petitions/status/{id}', 'changeStatus')->name('adminpetitions.status');
+    Route::get('admin/petitions/{id}', 'show')->name('adminpetitions.show');
+    Route::put('admin/petitions/{id}', 'update')->name('adminpetitions.update');
+    Route::delete('admin/petitions/{id}', 'delete')->name('adminpetitions.delete');
 });
 
 Route::middleware('admin')->controller(AdminCategoriesController::class)->group(function () {
-    Route::get('admin/categories/index', 'index')->name('admincategorias.index');
-    Route::get('admin/categoria/add', 'create')->name('admincategorias.create');
-    Route::post('admin/categories', 'store')->name('admincategorias.store');
-    Route::get('admin/categories/edit/{id}', 'edit')->name('admincategorias.edit');
-    Route::put('admin/categories/{id}', 'update')->name('admincategorias.update');
-    Route::delete('admin/categories/{id}', 'delete')->name('admincategorias.delete');
+    Route::get('admin/categories/index', 'index')->name('admincategories.index');
+    Route::get('admin/categories/add', 'create')->name('admincategories.create');
+    Route::post('admin/categories', 'store')->name('admincategories.store');
+    Route::get('admin/categories/edit/{id}', 'edit')->name('admincategories.edit');
+    Route::put('admin/categories/{id}', 'update')->name('admincategories.update');
+    Route::delete('admin/categories/{id}', 'delete')->name('admincategories.delete');
 });
 
 Route::middleware('admin')->controller(AdminUsersController::class)->group(function () {

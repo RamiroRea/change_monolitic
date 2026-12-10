@@ -3,13 +3,13 @@
 {{-- Un solo formulario para crear y editar: si $petition es null, es una petición nueva --}}
 
 @section('content')
-<a href="{{ route('admin.petitions.index') }}" class="btn btn-sm btn-outline-secondary mb-3">← Volver</a>
+<a href="{{ route('adminpetitions.index') }}" class="btn btn-sm btn-outline-secondary mb-3">← Volver</a>
 
 <h1 class="h3 mb-4">{{ $petition ? 'Editar petición' : 'Nueva petición' }}</h1>
 
 <div class="card">
     <div class="card-body">
-        <form action="{{ $petition ? route('admin.petitions.update', $petition->id) : route('admin.petitions.store') }}"
+        <form action="{{ $petition ? route('adminpetitions.update', $petition->id) : route('adminpetitions.store') }}"
               method="POST" enctype="multipart/form-data">
             @csrf
             @if ($petition)

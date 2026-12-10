@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class AdminCategoriesController extends Controller
 {
-    // Lista de categorías con cuántas petitions tiene cada una
+    // Lista de categorías con cuántas peticiones tiene cada una
     public function index()
     {
         try {
@@ -42,7 +42,7 @@ class AdminCategoriesController extends Controller
             return back()->with('error', $e->getMessage())->withInput();
         }
 
-        return redirect()->route('admincategorias.index')->with('success', 'Categoría creada');
+        return redirect()->route('admincategories.index')->with('success', 'Categoría creada');
     }
 
     // Formulario con los datos
@@ -51,7 +51,7 @@ class AdminCategoriesController extends Controller
         try {
             $category = Category::findOrFail($id);
         } catch (\Exception $e) {
-            return redirect()->route('admincategorias.index')->with('error', 'La categoría no existe');
+            return redirect()->route('admincategories.index')->with('error', 'La categoría no existe');
         }
 
         return view('admin.categories.edit-add', compact('category'));
@@ -73,17 +73,17 @@ class AdminCategoriesController extends Controller
             return back()->with('error', $e->getMessage())->withInput();
         }
 
-        return redirect()->route('admincategorias.index')->with('success', 'Categoría actualizada');
+        return redirect()->route('admincategories.index')->with('success', 'Categoría actualizada');
     }
 
-    // Borrar: solo si NO tiene petitions
+    // Borrar: solo si NO tiene peticiones
     public function delete($id)
     {
         try {
             $category = Category::findOrFail($id);
 
             if ($category->petitions()->exists()) {
-                return back()->with('error', 'No se puede borrar una categoría que tiene petitions');
+                return back()->with('error', 'No se puede borrar una categoría que tiene peticiones');
             }
 
             $category->delete();
@@ -91,6 +91,6 @@ class AdminCategoriesController extends Controller
             return back()->with('error', $e->getMessage());
         }
 
-        return redirect()->route('admincategorias.index')->with('success', 'Categoría borrada');
+        return redirect()->route('admincategories.index')->with('success', 'Categoría borrada');
     }
 }

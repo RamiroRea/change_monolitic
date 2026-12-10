@@ -24,7 +24,7 @@ class PetitionPolicy
         return true;
     }
 
-    // Cualquier usuario con sesión puede crear petitions
+    // Cualquier usuario con sesión puede crear peticiones
     public function create(User $user): bool
     {
         return true;
